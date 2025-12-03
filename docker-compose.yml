@@ -1,0 +1,49 @@
+services:
+  mysql:
+    image: mysql:8.0
+    container_name: genosentinel_mysql
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: admin123
+      MYSQL_DATABASE: auth_db     # ⚠️ SOLO 1 - Los otros servicios autocrean sus DB
+      MYSQL_ROOT_HOST: '%'        # Permite conexiones desde otros contenedores
+    ports:
+      - "3310:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+
+  auth-service:
+    build: ./auth-service
+    container_name: auth_service
+    ports:
+      - "4000:4000"
+    env_file:
+      - ./auth-service/.env
+    depends_on:
+      - mysql
+    restart: always
+
+  clinic-service:
+    build: ./clinic-service
+    container_name: clinic_service
+    ports:
+      - "4001:4001"
+    env_file:
+      - ./clinic-service/.env
+    depends_on:
+      - mysql
+    restart: always
+
+  genomics-service:
+    build: ./genomics-service
+    container_name: genomics_service
+    ports:
+      - "4003:4003"
+    env_file:
+      - ./genomics-service/.env
+    depends_on:
+      - mysql
+    restart: always
+
+volumes:
+  mysql_data:

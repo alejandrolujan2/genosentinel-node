@@ -1,0 +1,93 @@
+---
+marp: true
+title: GenoSentinel - Microservicios dockerizados
+paginate: true
+---
+
+# GenoSentinel  
+## Microservicios dockerizados
+
+Curso de Backend
+
+---
+
+## Objetivo del proyecto
+
+- Desarrollar una plataforma para gestionar información clínica y genómica.
+- Separar la lógica en microservicios (auth, clínica, genómica).
+- Dockerizar todos los servicios para levantarlos con un solo comando.
+
+---
+
+## Arquitectura general
+
+- **Auth-Service**: autenticación de usuarios y emisión de JWT.
+- **Clinic-Service**: gestión de pacientes y datos clínicos.
+- **Genomics-Service**: gestión de genes, variantes y reportes genómicos.
+- **MySQL**: base de datos central.
+- **Docker Compose**: orquestación de contenedores, redes y volúmenes.
+
+---
+
+## Auth-Service
+
+- Node.js, Express, Sequelize y MySQL.
+- Registro, login y gestión de roles.
+- Uso de JWT para autenticación.
+- Configuración por variables de entorno (.env).
+
+---
+
+## Clinic-Service
+
+- Maneja información clínica de pacientes.
+- Conectado a la misma base de datos MySQL.
+- Expuesto en su propio puerto dentro de Docker.
+- Comunicación con Auth-Service mediante tokens JWT.
+
+---
+
+## Genomics-Service
+
+- Gestiona genes, variantes y pruebas genómicas.
+- Modelos: Gene, GeneticVariant, GenomicTest, etc.
+- API REST para registrar y consultar información genómica.
+- Preparado para integrarse con datos clínicos.
+
+---
+
+## Base de datos MySQL
+
+- Imagen oficial MySQL 8 como contenedor.
+- Volumen persistente `mysql_data`.
+- Usuario root y contraseña configurados vía entorno.
+- Tablas creadas mediante modelos de Sequelize.
+
+---
+
+## Dockerización
+
+- Un Dockerfile por microservicio.
+- `docker-compose.yml` define mysql, auth, clinic, genomics.
+- Red interna para que los contenedores se vean como `mysql`, etc.
+- Un solo comando para levantar todo el entorno.
+
+---
+
+## Retos y problemas
+
+- Errores de conexión a MySQL (host, puertos, nombre de BD).
+- Configuración de variables de entorno en Docker.
+- Módulos y rutas no encontrados en Node.js.
+- Uso de logs de `docker compose` para depurar.
+
+---
+
+## Conclusiones y trabajo futuro
+
+- Aprendimos a montar microservicios con Docker y MySQL.
+- Se dejó una base funcional para seguir extendiendo el sistema.
+- Trabajo futuro:
+  - Más endpoints y validaciones.
+  - Mejor integración entre servicios.
+  - Añadir un frontend para consumo de la API.
